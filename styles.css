@@ -1,0 +1,64 @@
+/* Remove default margins & adjust for fixed navbar */
+body {
+  margin: 0;
+  padding: 0;
+  padding-top: 56px; /* approx navbar height */
+}
+
+/* Main layout full height */
+.main-layout {
+  padding: 0;
+}
+
+/* Sidebar styling */
+.sidebar-wrapper {
+  width: 240px;          /* good width on desktop */
+  max-width: 100%;       /* never overflow on small screens */
+  height: calc(100vh - 56px); /* full height under navbar */
+  overflow-y: auto;
+}
+
+/* Make sidebar list items hoverable and clickable */
+.sidebar-wrapper .list-group-item {
+  cursor: pointer;
+}
+
+.sidebar-wrapper .list-group-item:hover {
+  background-color: #e6e6e6;
+}
+
+/* Filter bar sticks under navbar */
+.filter-bar {
+  position: sticky;
+  top: 56px;  /* same as navbar height so it sits just below */
+  z-index: 1020;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Video cards styling (optional small tweaks) */
+.card {
+  cursor: pointer;
+}
+
+.card-title {
+  font-size: 0.95rem;
+}
+
+.card-text {
+  font-size: 0.8rem;
+}
+
+/* Ensure iframes are clean */
+iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Small screens adjustments if needed */
+@media (max-width: 576px) {
+  .sidebar-wrapper {
+    width: 100%;
+    height: auto;
+  }
+}
